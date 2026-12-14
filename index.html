@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- This "head" section holds settings for the page. Visitors don't see it directly. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nay | Personal Website</title>
+  <meta name="description" content="The personal website of Nay.">
+  <!-- This line connects the page to the design file (style.css). -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TOP BAR: your name and links to each section of the page -->
+  <header class="topbar">
+    <a class="logo" href="#top">Nay</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- INTRO: the first thing people see -->
+    <section class="hero">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>Nay</h1>
+      <p class="tagline">
+        I'm learning to code and building things on the web.
+        <!-- ✏️ Change this sentence to describe yourself in one line. -->
+      </p>
+      <a class="button" href="#contact">Get in touch</a>
+    </section>
+
+    <!-- ABOUT: a few sentences about you -->
+    <section id="about" class="section">
+      <h2>About me</h2>
+      <p>
+        ✏️ Write a short paragraph about yourself here: where you're from,
+        what you do, and what you enjoy.
+      </p>
+      <p>
+        This website is my first coding project. I'm building it step by step
+        and will keep adding to it as I learn.
+      </p>
+    </section>
+
+    <!-- PROJECTS: copy a "card" block to add another project -->
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      <div class="cards">
+
+        <article class="card">
+          <h3>This website</h3>
+          <p>My personal site, built with HTML and CSS and hosted for free on GitHub Pages.</p>
+        </article>
+
+        <article class="card">
+          <h3>✏️ Project name</h3>
+          <p>A sentence or two about something you've made, studied or worked on.</p>
+        </article>
+
+        <article class="card">
+          <h3>✏️ Coming soon</h3>
+          <p>Something you'd like to build next.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- CONTACT: how people can reach you -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>Want to say hello? You can find me here:</p>
+      <ul class="links">
+        <li><a href="https://github.com/naymin-gif">GitHub</a></li>
+        <!-- ✏️ Add more links by copying the line above, for example:
+        <li><a href="mailto:you@example.com">Email</a></li>
+        -->
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="year">2026</span> Nay</p>
+  </footer>
+
+  <!-- A tiny bit of JavaScript that keeps the year in the footer up to date -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
