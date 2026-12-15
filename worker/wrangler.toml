@@ -1,0 +1,13 @@
+# Settings for the Cloudflare Worker.
+name = "tonehelper"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# The web address allowed to call this Worker (your GitHub Pages site).
+# For testing on your computer you can add more, separated by commas.
+ALLOWED_ORIGIN = "https://naymin-gif.github.io"
+
+# Secrets are NOT written here. Add them with:
+#   npx wrangler secret put ANTHROPIC_API_KEY
+#   npx wrangler secret put APP_PASSCODE
