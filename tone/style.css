@@ -1,0 +1,200 @@
+/* style.css: how ToneHelper looks. Colors match your personal website. */
+
+:root {
+  --background: #fbfaf7;
+  --text: #1f2328;
+  --muted: #5d6470;
+  --accent: #2f6f5e;
+  --accent-soft: #e5f0ec;
+  --card: #ffffff;
+  --border: #e6e2da;
+  --error: #a33b2b;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--background);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* ---- Top bar ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+.topbar h1 { margin: 0; font-size: 20px; color: var(--accent); }
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 12px 40px;
+}
+
+/* ---- Cards ---- */
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px 16px;
+  margin-bottom: 12px;
+}
+.panel h2 { margin: 0 0 10px; font-size: 16px; }
+.panel h3 { margin: 16px 0 6px; font-size: 15px; }
+
+.banner {
+  background: #fff6dd;
+  border: 1px solid #f0dfa8;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+/* ---- Preset chips ---- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 15px; }
+.chip {
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--text);
+  cursor: pointer;
+}
+.chip[aria-checked="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ---- Fold-out sections ---- */
+.custom { margin-top: 12px; }
+.custom summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 15px;
+  padding: 4px 0;
+}
+.custom[open] summary { margin-bottom: 8px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+
+label { display: block; font-size: 14px; color: var(--muted); }
+.grid label, .custom > label { margin-bottom: 10px; }
+
+input, select, textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  font: inherit;
+  font-size: 16px; /* 16px stops iPhone from zooming in */
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+textarea { resize: vertical; min-height: 100px; }
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ---- Buttons ---- */
+.actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.actions button { flex: 1 1 140px; }
+
+button.primary, button.secondary {
+  font: inherit;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid var(--accent);
+}
+button.primary { background: var(--accent); color: #fff; }
+button.secondary { background: #fff; color: var(--accent); }
+button.small { padding: 8px 12px; font-size: 15px; }
+button:disabled { opacity: 0.55; cursor: wait; }
+
+.icon-button {
+  font-size: 22px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.link-button {
+  font: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.status { margin: 10px 0 0; min-height: 1.2em; font-size: 15px; color: var(--muted); }
+
+/* ---- Question and result ---- */
+.question { border-color: #f0dfa8; background: #fffbef; }
+.result { border-color: var(--accent); }
+.result-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.result-head h2 { margin: 0; }
+.badge {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.result-text {
+  margin-top: 10px;
+  white-space: pre-wrap;
+  background: var(--background);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 16px;
+}
+#changes { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; }
+#changes li { margin-bottom: 4px; }
+
+/* ---- Settings ---- */
+dialog {
+  width: min(560px, calc(100% - 24px));
+  border: none;
+  border-radius: var(--radius);
+  padding: 0;
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
+.settings-form { padding: 16px; }
+.settings-form h2 { margin-top: 0; }
+.settings-form label { margin-bottom: 12px; }
+.hint { font-size: 14px; color: var(--muted); }
+.manage { list-style: none; padding: 0; margin: 0 0 10px; font-size: 15px; }
+.manage li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Small fixes */
+h2 label { font-size: inherit; color: inherit; }
+.actions button { white-space: nowrap; padding-left: 10px; padding-right: 10px; }

@@ -1,0 +1,5 @@
+# Copy this file to ".dev.vars" to test the Worker on your computer.
+# ".dev.vars" is ignored by git, so your key is never uploaded.
+ANTHROPIC_API_KEY=paste-your-key-here
+APP_PASSCODE=choose-a-passcode
+ALLOWED_ORIGIN=http://localhost:8000

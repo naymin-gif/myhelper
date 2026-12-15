@@ -20,3 +20,8 @@ To change the colors, edit the values at the top of `style.css` (for example `--
 ## How to preview it on your computer
 
 Download the files and double-click `index.html`. It opens in your web browser.
+
+## ToneHelper app
+
+The `tone/` folder holds ToneHelper, a phone app that rewrites drafts in the right tone,
+and `worker/` holds the small server piece it needs. Setup steps are in [`tone/README.md`](tone/README.md).

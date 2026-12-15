@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ToneHelper</title>
+  <meta name="description" content="Rewrite your draft in the right tone for anyone: a friend, a Prof, a vendor.">
+  <meta name="theme-color" content="#2f6f5e">
+  <!-- These lines let the phone install the app on the home screen -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ToneHelper">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>ToneHelper</h1>
+    <button id="open-settings" class="icon-button" type="button" aria-label="Settings">⚙︎</button>
+  </header>
+
+  <main>
+    <p id="demo-banner" class="banner" hidden>
+      Demo mode: answers are fake until you add your Worker address in
+      <button type="button" class="link-button" data-open-settings>Settings</button>.
+    </p>
+
+    <!-- 1. PRESETS: saved combos you pick with one tap -->
+    <section class="panel">
+      <h2>Who is it for?</h2>
+      <div id="combo-list" class="chips" role="radiogroup" aria-label="Saved presets"></div>
+
+      <details id="custom-box" class="custom">
+        <summary>Adjust: <span id="preset-summary"></span></summary>
+        <div class="grid">
+          <label>Who
+            <select id="who"></select>
+          </label>
+          <label id="who-other-label" hidden>Who exactly?
+            <input id="who-other" type="text" maxlength="80" placeholder="e.g. my landlord">
+          </label>
+          <label>Tone
+            <select id="tone"></select>
+          </label>
+          <label>Channel
+            <select id="channel"></select>
+          </label>
+          <label>Length
+            <select id="length"></select>
+          </label>
+        </div>
+        <label>Extra notes (optional)
+          <input id="notes" type="text" maxlength="300" placeholder="e.g. sign off with Nay, no emojis">
+        </label>
+        <button id="save-combo" type="button" class="secondary small">Save as a preset</button>
+      </details>
+    </section>
+
+    <!-- 2. DRAFT: what you want to say -->
+    <section class="panel">
+      <h2><label for="draft">Your draft</label></h2>
+      <textarea id="draft" rows="6" maxlength="6000"
+        placeholder="Write it any way you like. Grammar mistakes are fine."></textarea>
+
+      <details id="reply-box" class="custom">
+        <summary>I'm replying to a message</summary>
+        <textarea id="reply-to" rows="4" maxlength="6000"
+          placeholder="Paste the message you got here."></textarea>
+      </details>
+
+      <div class="actions">
+        <button id="rewrite" type="button" class="primary">Rewrite</button>
+        <button id="polish" type="button" class="secondary" title="Uses the best Claude model. Costs more.">Polish harder ✨</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 3a. QUESTION: Claude needs one more fact -->
+    <section id="question-card" class="panel question" hidden>
+      <h2>Quick question</h2>
+      <p id="question-text"></p>
+      <input id="answer" type="text" maxlength="500" placeholder="Your answer">
+      <div class="actions">
+        <button id="send-answer" type="button" class="primary">Send answer</button>
+        <button id="skip-question" type="button" class="secondary">Skip, just write it</button>
+      </div>
+    </section>
+
+    <!-- 3b. RESULT: the polished message -->
+    <section id="result-card" class="panel result" hidden>
+      <div class="result-head">
+        <h2>Ready to send</h2>
+        <span id="model-badge" class="badge"></span>
+      </div>
+      <div id="result-text" class="result-text" tabindex="0"></div>
+      <div class="actions">
+        <button id="copy" type="button" class="primary">Copy</button>
+        <button id="polish-again" type="button" class="secondary">Polish harder ✨</button>
+      </div>
+      <div id="changes-box" hidden>
+        <h3>What I changed</h3>
+        <ul id="changes"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- SETTINGS: connect the app to your Worker -->
+  <dialog id="settings">
+    <form method="dialog" class="settings-form">
+      <h2>Settings</h2>
+      <label>Worker address
+        <input id="worker-url" type="url" placeholder="https://tonehelper.yourname.workers.dev" autocomplete="off">
+      </label>
+      <label>Passcode
+        <input id="passcode" type="password" autocomplete="off">
+      </label>
+      <p class="hint">Leave the Worker address empty to try the app in demo mode with fake answers.
+        These settings stay on this phone only.</p>
+
+      <h3>Your presets</h3>
+      <ul id="manage-combos" class="manage"></ul>
+      <button id="reset-combos" type="button" class="link-button">Bring back the starter presets</button>
+
+      <div class="actions">
+        <button id="save-settings" type="submit" value="save" class="primary">Save</button>
+        <button type="submit" value="cancel" class="secondary">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
